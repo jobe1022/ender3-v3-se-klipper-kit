@@ -1,0 +1,65 @@
+#####################################################################
+#  v3se_screen_custom.cfg - your changes to the screen UI
+#
+#  This file is yours: the installer creates it once and never touches
+#  it again. Anything you put here overrides v3se_screen.cfg, because
+#  Klipper merges sections with the same name and the later one wins.
+#  After editing: restart Klipper.
+#####################################################################
+
+# --- Screen settings --------------------------------------------------
+#[v3se_screen]
+# Faster page changes if everything draws cleanly (lower it if the screen
+# shows garbage or stripes):
+#screen_speed: 600000
+#printer_name: My V3 SE
+#brightness: 48
+# Pick other icons for tiles (last word of the menu name: icon name;
+# icon names are listed in klippy/v3se_icons.py):
+#icon_map:
+#  __pla: heater
+#  __mesh_hot: bed-level
+
+# --- Preheat temperatures, filament load/unload, mesh temperature ------
+#[gcode_macro _LCD_SETTINGS]
+#variable_pla_nozzle: 210
+#variable_pla_bed: 60
+#variable_petg_nozzle: 235
+#variable_petg_bed: 70
+#variable_abs_nozzle: 245
+#variable_abs_bed: 100
+#variable_filament_temp: 220
+#variable_load_mm: 50
+#variable_unload_mm: 50
+#variable_mesh_bed_temp: 60
+
+# --- Add your own tiles -------------------------------------------------
+# Every macro already appears under Macros > All macros. To give one its
+# own tile, add a menu item. The tile icon comes from icon_map above, or
+# from a matching built-in name.
+#
+#[menu __v3se __macros __clean]
+#type: command
+#name: Clean nozzle
+#gcode: CLEAN_NOZZLE
+#
+# A tile that only shows while printing:
+#[menu __v3se __printctl __mypause]
+#type: command
+#enable: {printer.print_stats.state == "printing"}
+#name: Pause at layer
+#gcode: MY_PAUSE_MACRO
+#
+# A value you adjust with the knob:
+#[menu __v3se __tune __retract]
+#type: input
+#name: Retract: {'%.1f' % menu.input}mm
+#input: {printer.firmware_retraction.retract_length}
+#input_min: 0
+#input_max: 5
+#input_step: 0.1
+#gcode: SET_RETRACTION RETRACT_LENGTH={'%.1f' % menu.input}
+
+# --- Hide a built-in tile -------------------------------------------------
+#[menu __v3se __level __screws]
+#enable: False
